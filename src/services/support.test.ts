@@ -19,6 +19,7 @@ import {
   pickSupportFile,
   prepareSupportLog,
 } from './supportAttachments';
+import {logDir} from '../utils/network';
 
 jest.mock('uuid', () => ({v4: () => 'test-id'}));
 jest.mock('@dr.pogodin/react-native-fs', () => ({
@@ -221,7 +222,7 @@ it('uses the system pickers, accepts cancellation and cleans up only cache copie
 it('sends a cache snapshot of the same LND log exported by About', async () => {
   const log = await prepareSupportLog();
   expect(RNFS.copyFile).toHaveBeenCalledWith(
-    '/documents/lndltc/logs/litecoin/mainnet/lnd.log',
+    `${logDir('/documents')}/lnd.log`,
     '/cache/nexus_logs_test-id.txt',
   );
   expect(log).toEqual({

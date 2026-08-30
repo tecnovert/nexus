@@ -1,9 +1,10 @@
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import {v4 as uuid} from 'uuid';
+import {logDir} from './network';
 
 export function lndLogPath() {
   return RNFS.DocumentDirectoryPath
-    ? `${RNFS.DocumentDirectoryPath}/lndltc/logs/litecoin/mainnet/lnd.log`
+    ? `${logDir(RNFS.DocumentDirectoryPath)}/lnd.log`
     : '';
 }
 
