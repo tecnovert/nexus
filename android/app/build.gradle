@@ -88,7 +88,9 @@ android {
         checkReleaseBuilds false
     }
     defaultConfig {
+        // Its own sandbox, so a regtest lnd wallet and mbsx db cannot meet a mainnet install
         applicationId "com.litecoin.nexus"
+        applicationIdSuffix ".regtest"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 22

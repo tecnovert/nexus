@@ -49,7 +49,9 @@ const encode = (address, options, urnScheme) => {
 };
 
 export const decodeBIP21 = uri => {
-  return decode(uri, 'litecoin');
+  // rltc: is this build's own scheme; litecoin: is what a core wallet's qr carries
+  const scheme = uri.toLowerCase().startsWith('rltc:') ? 'rltc' : 'litecoin';
+  return decode(uri, scheme);
 };
 
 export const encodeBIP21 = (address, options) => {

@@ -71,7 +71,11 @@ import LoadingIndicator from '../components/LoadingIndicator';
 import {useAppDispatch, useAppSelector} from '../store/hooks';
 import {sendOnchainPayment, txDetailSelector} from '../reducers/transaction';
 import {flattenGroupedTransactions} from '../utils/groupTransactions';
-import {unsetDeeplink, decodeAppDeeplink} from '../reducers/deeplinks';
+import {
+  unsetDeeplink,
+  decodeAppDeeplink,
+  APP_SCHEME,
+} from '../reducers/deeplinks';
 import {setOpenedNotification} from '../reducers/settings';
 import {sleep} from '../utils/poll';
 import {validate as validateLtcAddress} from '../utils/validate';
@@ -559,12 +563,12 @@ const NewMain: React.FC<Props> = props => {
       // A pending deeplink unfolds the sheet or navigates away
       // immediately — skip the intro skin.
       setIntroDone(true);
-      if (uri.startsWith('litecoin:')) {
+      if (uri.startsWith('rltc:')) {
         // pops the shop screen if it is presented
         navigation.navigate('MainScreen');
         setBottomSheetFolded(false);
         setActiveTab(4);
-      } else if (uri.startsWith('nexus://verifyotp')) {
+      } else if (uri.startsWith(`${APP_SCHEME}verifyotp`)) {
         const decodedDeeplink = decodeAppDeeplink(uri);
         if (
           decodedDeeplink &&
@@ -576,7 +580,7 @@ const NewMain: React.FC<Props> = props => {
             params: {otpCode: decodedDeeplink.options?.otp},
           });
         }
-      } else if (uri.startsWith('nexus://')) {
+      } else if (uri.startsWith(APP_SCHEME)) {
         const decodedDeeplink = decodeAppDeeplink(uri);
         if (
           decodedDeeplink &&
@@ -599,7 +603,7 @@ const NewMain: React.FC<Props> = props => {
       sendCardRef.current?.handleURI(uri);
     };
 
-    if (activeTab === 4 && deeplinkSet && uri.startsWith('litecoin:')) {
+    if (activeTab === 4 && deeplinkSet && uri.startsWith('rltc:')) {
       callHandleURI();
       dispatch(unsetDeeplink());
     }

@@ -26,7 +26,7 @@ const Theme = {
 };
 
 const Linking = {
-  prefixes: ['litecoin://', 'litecoin:'],
+  prefixes: ['rltc://', 'rltc:'],
   config: {
     screens: {
       Loading: '*', // catch all

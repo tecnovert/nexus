@@ -33,17 +33,17 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="litecoin" />
-        <data android:scheme="nexus" />
+        <data android:scheme="rltc" />
+        <data android:scheme="nexus-regtest" />
       </intent-filter>
       <intent-filter>
         <action android:name="android.nfc.action.NDEF_DISCOVERED" />
         <category android:name="android.intent.category.DEFAULT" />
         <data
-          android:scheme="litecoin"
+          android:scheme="rltc"
           android:pathPattern=".*" />
         <data
-          android:scheme="nexus"
+          android:scheme="nexus-regtest"
           android:pathPattern=".*" />
       </intent-filter>
       <intent-filter>

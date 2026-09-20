@@ -4,6 +4,8 @@ import {AppThunk} from './types';
 import {decodeBIP21} from '../utils/bip21';
 import qs from 'qs';
 
+export const APP_SCHEME = 'nexus-regtest://';
+
 // types
 interface IDeeplinkState {
   deeplinkSet: boolean;
@@ -33,12 +35,12 @@ export function decodeAppDeeplink(deeplink: string): IDeeplinkDecoded {
   let stack = '';
   let screen = '';
   let options = null;
-  if (deeplink.startsWith('nexus://')) {
+  if (deeplink.startsWith(APP_SCHEME)) {
     const querySplit = deeplink.indexOf('?');
     const query = querySplit === -1 ? '' : deeplink.slice(querySplit + 1);
     options = qs.parse(query);
 
-    const nestedUri = deeplink.slice('nexus://'.length, querySplit);
+    const nestedUri = deeplink.slice(APP_SCHEME.length, querySplit);
     if (nestedUri) {
       switch (nestedUri) {
         case 'importprivkey':

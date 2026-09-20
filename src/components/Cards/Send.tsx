@@ -285,7 +285,7 @@ const Send = forwardRef<URIHandlerRef, Props>((props, ref) => {
   const validate = async (data: any) => {
     try {
       // handle BIP21 litecoin URI
-      if (data.startsWith('litecoin:')) {
+      if (data.startsWith('litecoin:') || data.startsWith('rltc:')) {
         const decoded = decodeBIP21(data);
         const valid = validateLtcAddress(decoded.address);
 
