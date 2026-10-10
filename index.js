@@ -1,6 +1,7 @@
 /**
  * @format
  */
+import './src/utils/regtestGuard';
 import {Buffer} from '@craftzdog/react-native-buffer';
 window.Buffer = Buffer;
 import 'react-native-gesture-handler';
