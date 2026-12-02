@@ -114,6 +114,9 @@ const STARTING = 'The module is starting';
 // BSXModule::getSwapRequestInfo and getSwapInfo for an id the module does not hold
 const GONE = new Set(['Swap request not found', 'Swap not found']);
 
+// The port test_glueserver.py expects
+const DEBUG_RPC_PORT = 31311;
+
 const KEY_ID_PATH = `${MBSX_ROOT_DIR}/key_id`;
 const DB_PATH = `${MBSX_DATA_DIR}/db.sqlite`;
 // The key id of a seed the wallet was recovered from
@@ -361,6 +364,11 @@ const startOnce = async (tor_enabled?: boolean) => {
   startBackgroundService();
   scheduleWakes();
   void rememberFinishedSwaps();
+
+  // Tests only: loopback, reached with `adb forward tcp:31311 tcp:31311`
+  if (__DEV__ && NitroBSX.startDebugRpc(DEBUG_RPC_PORT) !== 0) {
+    console.warn('mbsx debug rpc did not start');
+  }
 };
 
 // initialise runs off the js thread, so the module refuses calls until it returns
