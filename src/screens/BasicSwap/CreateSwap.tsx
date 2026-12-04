@@ -1012,7 +1012,7 @@ const CreateSwap: React.FC<Props> = ({navigation, route}) => {
         <Text testID="mbsx-select-coin-note" style={styles.rowMessage}>
           {payIn
             ? 'Select the coin to pay first'
-            : 'Select the coin to receive first'}
+            : 'Select the coin to receive'}
         </Text>
       )}
       <TextInput
