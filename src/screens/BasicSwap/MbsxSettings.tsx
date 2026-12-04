@@ -476,7 +476,7 @@ const MbsxSettings: React.FC = () => {
             style={styles.buttonSecondary}
             disabled={!isRunning()}
             onPress={recoverSwaps}>
-            <Text style={styles.buttonSecondaryText}>Recover Swaps</Text>
+            <Text style={styles.buttonSecondaryText}>Find Earlier Swaps</Text>
           </TouchableOpacity>
           {recoveryAsked ? (
             <Text testID="mbsx-recover-swaps-started" style={look.note}>
@@ -609,7 +609,7 @@ const MbsxSettings: React.FC = () => {
                     disabled={!isRunning()}
                     onPress={() => rescan(coin)}>
                     <Text style={styles.buttonSecondaryText}>
-                      Rescan Pay-In Addresses
+                      Find Payments from Other Wallets
                     </Text>
                   </TouchableOpacity>
                   {rescanned === coin ? (
