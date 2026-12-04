@@ -82,7 +82,6 @@ import {
   NO_OFFERS_WARNING,
   offersAvailable,
   offersEstimateText,
-  providersText,
   useOffersEstimate,
 } from '../../components/BasicSwap/useOffersEstimate';
 import {
@@ -806,7 +805,6 @@ const CreateSwap: React.FC<Props> = ({navigation, route}) => {
   }, [confirming]);
   const noOffers =
     payIn && estimate?.state === 'answered' && !offersAvailable(estimate);
-  const providersLine = providersText(estimate);
 
   const confirmSwap = () => {
     setRequestId('');
@@ -1367,9 +1365,6 @@ const CreateSwap: React.FC<Props> = ({navigation, route}) => {
                 <Text testID="mbsx-offers-estimate" style={look.confirmLine}>
                   {`Offers Now: ${offersEstimateText(estimate)}`}
                 </Text>
-                {providersLine ? (
-                  <Text style={look.confirmLine}>{providersLine}</Text>
-                ) : null}
                 <Text style={look.confirmNote}>
                   An estimate: offers can be withdrawn before your payment
                   confirms.
