@@ -577,9 +577,10 @@ const MbsxSettings: React.FC = () => {
                     />
                   </View>
                   <Text style={look.note}>
-                    Each block is checked against the stake that signed it, and
-                    a swap confirms only once that check reaches it. Off, the
-                    server's word is taken for the chain.
+                    Nexus checks each Particl block itself instead of trusting
+                    the relay. Keep this on: with it off, a dishonest server
+                    could make a payment look confirmed when it isn't, and you
+                    could lose coins.
                   </Text>
                   {(failedBlocks[coin] ?? 0) > 0 ? (
                     <>
