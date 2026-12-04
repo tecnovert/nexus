@@ -631,7 +631,7 @@ const MbsxSettings: React.FC = () => {
           );
         })}
 
-        <Text style={swapCards.section}>Servers</Text>
+        <Text style={swapCards.section}>Public Servers</Text>
         <View style={swapCards.card}>
           {shownCoins
             .filter(coin => config.coins[coin].enabled === true)
