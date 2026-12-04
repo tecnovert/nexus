@@ -1223,7 +1223,7 @@ const CreateSwap: React.FC<Props> = ({navigation, route}) => {
           <View testID="mbsx-quote" style={look.quote}>
             {rateLine !== '' ? (
               <View style={look.quoteRow}>
-                <Text style={look.quoteLabel}>Rate</Text>
+                <Text style={look.quoteLabel}>Your minimum rate</Text>
                 <Text style={look.quoteValue}>{rateLine}</Text>
               </View>
             ) : null}
@@ -1270,10 +1270,10 @@ const CreateSwap: React.FC<Props> = ({navigation, route}) => {
         {advanced ? (
           <View style={look.card}>
             <View style={look.settingRow}>
-              <Text style={look.settingLabel}>Fix Rate</Text>
+              <Text style={look.settingLabel}>Fill In at Market Rate</Text>
               <GlassSwitch
                 testID="mbsx-fix-rate"
-                accessibilityLabel="Fixed exchange rate"
+                accessibilityLabel="Fill in at market rate"
                 initialValue={fixedRate}
                 onPress={setFixedRate}
                 scheme="light"
@@ -1281,7 +1281,7 @@ const CreateSwap: React.FC<Props> = ({navigation, route}) => {
             </View>
             {fixedRate ? (
               <View style={[look.settingRow, look.settingRowLine]}>
-                <Text style={look.settingLabel}>Slippage</Text>
+                <Text style={look.settingLabel}>Max Slippage</Text>
                 <Text style={look.settingValue}>{slippageLabel}</Text>
               </View>
             ) : null}
