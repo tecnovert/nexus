@@ -1,13 +1,26 @@
-import {buildReport} from './exportLogs';
-import {
-  getInfo,
-  listDeposits,
-  listRequests,
-  listSwaps,
-  readConfig,
-} from '.';
+import * as RNFS from '@dr.pogodin/react-native-fs';
+import ReactNativeBlobUtil from 'react-native-blob-util';
+import Share from 'react-native-share';
+import {readLog} from 'react-native-nitro-bsx';
+import {zip} from 'react-native-zip-archive';
 
-jest.mock('@dr.pogodin/react-native-fs', () => ({}));
+import {buildReport, exportLogs, saveLogs} from './exportLogs';
+import {getInfo, listDeposits, listRequests, listSwaps, readConfig} from '.';
+
+jest.mock('@dr.pogodin/react-native-fs', () => ({
+  CachesDirectoryPath: '/cache',
+  writeFile: jest.fn(),
+  unlink: jest.fn(() => Promise.resolve()),
+}));
+jest.mock('react-native-blob-util', () => ({
+  __esModule: true,
+  default: {MediaCollection: {copyToMediaStore: jest.fn()}},
+}));
+jest.mock('react-native-share', () => ({
+  __esModule: true,
+  default: {open: jest.fn()},
+}));
+jest.mock('react-native-zip-archive', () => ({zip: jest.fn()}));
 jest.mock('react-native-nitro-bsx', () => ({readLog: jest.fn()}));
 jest.mock('.', () => ({
   getInfo: jest.fn(),
@@ -79,4 +92,48 @@ it('ends with the event log and the native log', async () => {
   expect(
     report.endsWith('\n## native log\nnative line 1\nnative line 2\n'),
   ).toBe(true);
+});
+
+const emptyModuleState = () => {
+  (getInfo as jest.Mock).mockReturnValue(null);
+  (readConfig as jest.Mock).mockResolvedValue(null);
+  (listRequests as jest.Mock).mockReturnValue(null);
+  (listSwaps as jest.Mock).mockReturnValue(null);
+  (listDeposits as jest.Mock).mockReturnValue(null);
+  (readLog as jest.Mock).mockResolvedValue('native line\n');
+};
+
+const expectZippedAndRemoved = (zipPath: string) => {
+  const textPath = zipPath.replace(/\.zip$/, '.txt');
+  expect(RNFS.writeFile).toHaveBeenCalledWith(
+    textPath,
+    expect.stringContaining('\n## native log\nnative line\n'),
+    'utf8',
+  );
+  expect(zip).toHaveBeenCalledWith([textPath], zipPath);
+  expect(RNFS.unlink).toHaveBeenCalledWith(textPath);
+  expect(RNFS.unlink).toHaveBeenCalledWith(zipPath);
+};
+
+it('saves the report to Downloads as a zip and removes both files', async () => {
+  emptyModuleState();
+  const name = await saveLogs([]);
+  expect(name).toMatch(/^mbsx-debug-\d+\.zip$/);
+  expect(
+    ReactNativeBlobUtil.MediaCollection.copyToMediaStore,
+  ).toHaveBeenCalledWith(
+    {name, parentFolder: '', mimeType: 'application/zip'},
+    'Download',
+    `/cache/${name}`,
+  );
+  expectZippedAndRemoved(`/cache/${name}`);
+});
+
+it('shares the report as a zip', async () => {
+  emptyModuleState();
+  await exportLogs([]);
+  const {url, type} = (Share.open as jest.Mock).mock.calls[0][0];
+  expect(type).toBe('application/zip');
+  expect(url).toMatch(/^file:\/\/\/cache\/mbsx-debug-\d+\.zip$/);
+  expectZippedAndRemoved(url.slice('file://'.length));
 });

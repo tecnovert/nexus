@@ -2,6 +2,7 @@ import {Platform} from 'react-native';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import Share from 'react-native-share';
+import {zip} from 'react-native-zip-archive';
 import {readLog} from 'react-native-nitro-bsx';
 
 import {getNetwork} from './network';
@@ -139,13 +140,18 @@ const withReportFile = async <T>(
   messages: MbsxMessage[],
   handle: (path: string, name: string) => Promise<T>,
 ): Promise<T> => {
-  const name = `mbsx-debug-${Date.now()}.txt`;
+  const base = `mbsx-debug-${Date.now()}`;
+  const textPath = `${RNFS.CachesDirectoryPath}/${base}.txt`;
+  const name = `${base}.zip`;
   const path = `${RNFS.CachesDirectoryPath}/${name}`;
   const report = await buildReport(messages, await readLog(NATIVE_LOG_LINES));
   try {
-    await RNFS.writeFile(path, report, 'utf8');
+    await RNFS.writeFile(textPath, report, 'utf8');
+    // An array, because a single path is zipped as a folder on iOS
+    await zip([textPath], path);
     return await handle(path, name);
   } finally {
+    await RNFS.unlink(textPath).catch(() => {});
     await RNFS.unlink(path).catch(() => {});
   }
 };
@@ -161,7 +167,7 @@ export const exportLogs = (messages: MbsxMessage[]): Promise<void> =>
   withReportFile(messages, async path => {
     await Share.open({
       url: `file://${path}`,
-      type: 'text/plain',
+      type: 'application/zip',
       title: 'mbsx debug report',
       failOnCancel: false,
     });
@@ -177,7 +183,7 @@ export const canSaveLogs = Platform.OS === 'android' && Platform.Version >= 29;
 export const saveLogs = (messages: MbsxMessage[]): Promise<string> =>
   withReportFile(messages, async (path, name) => {
     await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
-      {name, parentFolder: '', mimeType: 'text/plain'},
+      {name, parentFolder: '', mimeType: 'application/zip'},
       'Download',
       path,
     );
