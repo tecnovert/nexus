@@ -49,7 +49,6 @@ const getMainnetConfig = (
   electrum.server=${electrumServer}
   electrum.resturl=https://litecoinspace.org/api
   electrum.ssl=true
-  electrum.discovery=auto
   `;
 
   if (torEnabled) {
